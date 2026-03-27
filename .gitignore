@@ -12,6 +12,7 @@
 
 # Solution files
 *.sln
+!Mission11.sln
 
 # User-specific files
 *.rsuser

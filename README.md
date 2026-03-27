@@ -26,7 +26,76 @@ The application connects to a populated SQLite database containing a collection 
 * [.NET 8 SDK](https://dotnet.microsoft.com/download) (or newer)
 * [Node.js](https://nodejs.org/)
 
-### Running the Backend (API)
-1. Navigate to the backend directory:
-   ```bash
-   cd backend
+### 1. Start the Backend (API)
+From the project root:
+
+```bash
+cd backend
+dotnet restore
+dotnet run
+```
+
+Backend URLs (from launch settings):
+* `http://localhost:5145`
+* `https://localhost:7145`
+
+Swagger UI is available in Development mode at:
+* `https://localhost:7145/swagger`
+* `http://localhost:5145/swagger`
+
+### 2. Start the Frontend (React + Vite)
+Open a second terminal from the project root:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend dev server runs at:
+* `http://localhost:5173`
+
+### 3. Verify the App
+1. Confirm the backend is running by opening Swagger.
+2. Confirm the frontend is running at `http://localhost:5173`.
+3. Load the bookstore page and verify books render with pagination.
+
+## Development Notes
+
+### CORS
+The API currently allows frontend origins:
+* `http://localhost:5173`
+* `http://localhost:5174`
+
+If your frontend runs on a different port, update CORS settings in `backend/Program.cs`.
+
+### Database
+The SQLite database file is pre-seeded and tracked in this repository:
+* `backend/Bookstore.sqlite`
+
+No migration step is required for standard local development.
+
+## Project Structure
+
+```text
+Mission11/
+├── backend/   # ASP.NET Core Web API + SQLite/EF Core
+├── frontend/  # React + TypeScript + Vite client
+└── README.md
+```
+
+## Common Commands
+
+Backend:
+
+```bash
+cd backend
+dotnet run
+```
+
+Frontend:
+
+```bash
+cd frontend
+npm run dev
+```
