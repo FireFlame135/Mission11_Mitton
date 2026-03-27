@@ -6,6 +6,13 @@
 # dotenv files
 .env
 
+# Build outputs (exclude at any nesting level)
+**/bin/
+**/obj/
+
+# Solution files
+*.sln
+
 # User-specific files
 *.rsuser
 *.suo
